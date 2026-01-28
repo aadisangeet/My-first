@@ -19,7 +19,7 @@ class HelloWorldServiceTest {
     void testSayHelloReturnsCorrectMessage() throws Exception {
         mockMvc.perform(get("/api/hello"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Hello, World! This is a test change."));
+                .andExpect(content().string("Hello, World!"));
     }
 
     @Test
@@ -32,12 +32,31 @@ class HelloWorldServiceTest {
     void testEndpointAccessibleAtCorrectPath() throws Exception {
         mockMvc.perform(get("/api/hello"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Hello, World! This is a test change."));
+                .andExpect(content().string("Hello, World!"));
     }
 
     @Test
     void testResponseBodyIsExactlyHelloWorld() throws Exception {
         mockMvc.perform(get("/api/hello"))
-                .andExpect(content().string("Hello, World! This is a test change."));
+                .andExpect(content().string("Hello, World!"));
+    }
+
+    @Test
+    void testResponseDoesNotContainDebugStrings() throws Exception {
+        String response = mockMvc.perform(get("/api/hello"))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        org.junit.jupiter.api.Assertions.assertFalse(
+                response.toLowerCase().contains("test"),
+                "Response should not contain debug/test strings");
+        org.junit.jupiter.api.Assertions.assertFalse(
+                response.toLowerCase().contains("debug"),
+                "Response should not contain debug strings");
+        org.junit.jupiter.api.Assertions.assertFalse(
+                response.toLowerCase().contains("todo"),
+                "Response should not contain TODO strings");
     }
 }
