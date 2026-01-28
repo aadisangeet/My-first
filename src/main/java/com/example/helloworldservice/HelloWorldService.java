@@ -19,7 +19,7 @@ public class HelloWorldService {
 
         @GetMapping("/hello")
         public String sayHello() {
-            return "Hello, World! This is a test change.";
+            return "Hello, World!";
         }
     }
 }
